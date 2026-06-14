@@ -1,3 +1,6 @@
+using ProductApp.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddDbContext<ProductDbContext>(Option=>
+
+{
+    Option.UseSqlServer(builder.Configuration.GetConnectionString("DbConn"));
+});
+
+builder.Services.AddControllers();
+
 
 var app = builder.Build();
 
